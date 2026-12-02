@@ -1,0 +1,29 @@
+[
+    {
+        "department": "Customer Support",
+        "ai_tool": "Zendesk AI",
+        "monthly_cost": 500,
+        "productivity_change": 5.4,
+        "error_rate_change": -5.4,
+        "status": "success",
+        "ai_insight": "Customer Support ROI is extremely high. AI significantly boosted efficiency with minimal error rate changes."
+    },
+    {
+        "department": "Engineering",
+        "ai_tool": "GitHub Copilot",
+        "monthly_cost": 2500,
+        "productivity_change": 26.0,
+        "error_rate_change": 64.9,
+        "status": "warning_quality_drop",
+        "ai_insight": "Warning: Engineering output increased by 26.0%, but error rates spiked by 64.9%, causing high rework costs."
+    },
+    {
+        "department": "Sales",
+        "ai_tool": "AI Email Outreach",
+        "monthly_cost": 1500,
+        "productivity_change": 1.9,
+        "error_rate_change": 1.6,
+        "status": "waste",
+        "ai_insight": "Sales tool is severely underutilized. No actual business growth detected. Recommend cancelling the subscription."
+    }
+]
