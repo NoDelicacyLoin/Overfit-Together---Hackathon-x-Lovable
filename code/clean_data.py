@@ -1,3 +1,8 @@
+# Challenge 06 Data Generator
+# This script processes the Kaggle 'AI Agent Adoption & Workplace Productivity' dataset.
+# It extracts and formats three specific business scenarios (Customer Support, Engineering, Sales) 
+# to demonstrate ROI, quality drops, and hidden costs for the AI ROI Dashboard.
+
 import pandas as pd
 import json
 
