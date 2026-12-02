@@ -1,29 +1,201 @@
-[
-    {
-        "department": "Customer Support",
-        "ai_tool": "Zendesk AI",
-        "monthly_cost": 500,
-        "productivity_change": 5.4,
-        "error_rate_change": -5.4,
-        "status": "success",
-        "ai_insight": "Customer Support ROI is extremely high. AI significantly boosted efficiency with minimal error rate changes."
+{
+    "company_profile": {
+        "name": "Northwind Tech Solutions",
+        "employees": 200,
+        "monthly_total_ai_budget": 8400,
+        "baseline": "12 months pre-AI"
     },
-    {
-        "department": "Engineering",
-        "ai_tool": "GitHub Copilot",
-        "monthly_cost": 2500,
-        "productivity_change": 26.0,
-        "error_rate_change": 18.5,
-        "status": "warning_quality_drop",
-        "ai_insight": "Warning: Engineering output increased by 26.0%, but error rates spiked by 18.5%, causing high rework costs. The hidden cost of debugging outweighs the initial speed gain."
-    },
-    {
-        "department": "Sales",
-        "ai_tool": "AI Email Outreach",
-        "monthly_cost": 1500,
-        "productivity_change": 1.9,
-        "error_rate_change": 1.6,
-        "status": "waste",
-        "ai_insight": "Sales tool is severely underutilized. No actual business growth detected. Recommend cancelling the subscription."
-    }
-]
+    "departments": [
+        {
+            "department": "Customer Support",
+            "ai_tool": "Zendesk AI",
+            "seats_purchased": 15,
+            "active_users": 14,
+            "monthly_cost": 1250,
+            "total_hours_saved": 150,
+            "hourly_rate": 30,
+            "roi_percentage": 260,
+            "status": "success",
+            "alert_color": "green",
+            "error_rate_change": -3.5,
+            "trend_data": [
+                {
+                    "month": "Jan",
+                    "value": 149.94
+                },
+                {
+                    "month": "Feb",
+                    "value": 157.32
+                },
+                {
+                    "month": "Mar",
+                    "value": 165.03
+                },
+                {
+                    "month": "Apr",
+                    "value": 172.57
+                },
+                {
+                    "month": "May",
+                    "value": 180.0
+                },
+                {
+                    "month": "Jun",
+                    "value": 187.65
+                },
+                {
+                    "month": "Jul",
+                    "value": 195.05
+                },
+                {
+                    "month": "Aug",
+                    "value": 202.5
+                },
+                {
+                    "month": "Sep",
+                    "value": 209.87
+                },
+                {
+                    "month": "Oct",
+                    "value": 217.59
+                },
+                {
+                    "month": "Nov",
+                    "value": 225.21
+                },
+                {
+                    "month": "Dec",
+                    "value": 232.62
+                }
+            ],
+            "analysis_prompt": "Customer Support has a 260% ROI. 14/15 seats active. Saved 150 hours/month. Error rate dropped 3.5%. Generate a short CFO summary praising the ROI and recommending expansion. Note that the time savings are based on estimated ticket handling comparisons."
+        },
+        {
+            "department": "Engineering",
+            "ai_tool": "GitHub Copilot",
+            "seats_purchased": 20,
+            "active_users": 19,
+            "monthly_cost": 1000,
+            "total_hours_saved": 87,
+            "rework_hours": 120,
+            "hourly_rate": 50,
+            "roi_percentage": -265,
+            "status": "warning_quality_drop",
+            "alert_color": "red",
+            "error_rate_change": 18.5,
+            "trend_data": [
+                {
+                    "month": "Jan",
+                    "value": 120.03
+                },
+                {
+                    "month": "Feb",
+                    "value": 113.9
+                },
+                {
+                    "month": "Mar",
+                    "value": 108.03
+                },
+                {
+                    "month": "Apr",
+                    "value": 102.02
+                },
+                {
+                    "month": "May",
+                    "value": 95.82
+                },
+                {
+                    "month": "Jun",
+                    "value": 89.93
+                },
+                {
+                    "month": "Jul",
+                    "value": 84.1
+                },
+                {
+                    "month": "Aug",
+                    "value": 77.88
+                },
+                {
+                    "month": "Sep",
+                    "value": 71.89
+                },
+                {
+                    "month": "Oct",
+                    "value": 66.05
+                },
+                {
+                    "month": "Nov",
+                    "value": 60.04
+                },
+                {
+                    "month": "Dec",
+                    "value": 54.07
+                }
+            ],
+            "analysis_prompt": "Engineering has a -265% ROI. High usage (19/20 seats). Saved 87 hours but incurred 120 hours of rework due to bugs. Error rate rose 18.5 points. Generate a strict CFO warning about hidden costs and negative value despite high usage. State clearly that the rework hours are based on QA estimates."
+        },
+        {
+            "department": "Sales",
+            "ai_tool": "AI Email Outreach",
+            "seats_purchased": 30,
+            "active_users": 12,
+            "monthly_cost": 1917,
+            "roi_percentage": -100,
+            "status": "waste",
+            "alert_color": "grey",
+            "error_rate_change": 1.6,
+            "trend_data": [
+                {
+                    "month": "Jan",
+                    "value": 5.14
+                },
+                {
+                    "month": "Feb",
+                    "value": 4.99
+                },
+                {
+                    "month": "Mar",
+                    "value": 4.79
+                },
+                {
+                    "month": "Apr",
+                    "value": 4.99
+                },
+                {
+                    "month": "May",
+                    "value": 5.11
+                },
+                {
+                    "month": "Jun",
+                    "value": 5.21
+                },
+                {
+                    "month": "Jul",
+                    "value": 4.99
+                },
+                {
+                    "month": "Aug",
+                    "value": 5.13
+                },
+                {
+                    "month": "Sep",
+                    "value": 5.16
+                },
+                {
+                    "month": "Oct",
+                    "value": 5.06
+                },
+                {
+                    "month": "Nov",
+                    "value": 5.02
+                },
+                {
+                    "month": "Dec",
+                    "value": 5.01
+                }
+            ],
+            "analysis_prompt": "Sales has a -100% ROI. Only 12 out of 30 seats active (under 10% utilization effectively if we count total team size). No measurable productivity impact. Generate a CFO recommendation to cancel the subscription immediately to save £23k/year."
+        }
+    ]
+}
