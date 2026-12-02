@@ -1,3 +1,4 @@
+Data cleaning complete! mock_dashboard_data.json has been generated.
 [
     {
         "department": "Customer Support",
@@ -13,9 +14,9 @@
         "ai_tool": "GitHub Copilot",
         "monthly_cost": 2500,
         "productivity_change": 26.0,
-        "error_rate_change": 64.9,
+        "error_rate_change": 18.5,
         "status": "warning_quality_drop",
-        "ai_insight": "Warning: Engineering output increased by 26.0%, but error rates spiked by 64.9%, causing high rework costs."
+        "ai_insight": "Warning: Engineering output increased by 26.0%, but error rates spiked by 18.5%, causing high rework costs. The hidden cost of debugging outweighs the initial speed gain."
     },
     {
         "department": "Sales",
