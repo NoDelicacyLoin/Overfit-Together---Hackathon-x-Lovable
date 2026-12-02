@@ -1,201 +1,252 @@
 {
-    "company_profile": {
-        "name": "Northwind Tech Solutions",
-        "employees": 200,
-        "monthly_total_ai_budget": 8400,
-        "baseline": "12 months pre-AI"
+  "company_profile": {
+    "name": "Northwind Tech Solutions",
+    "employees": 150,
+    "monthly_total_ai_budget": 4167,
+    "annual_total_ai_budget": 50004,
+    "portfolio_net_value_per_month": -1317,
+    "baseline": "12 months pre-AI",
+    "currency": "GBP",
+    "period": "monthly",
+    "data_note": "Fictional company. Synthetic demo data; error-rate baselines calibrated on the Kaggle 'AI Agent Adoption & Workplace Productivity 2024-2026' dataset (synthetic, CC0)."
+  },
+  "calibration": {
+    "source": "Kaggle: eishatuzzuhra/ai-agent-adoption-and-workplaceproductivity20242026",
+    "median_error_rate_pct": {
+      "customer support": 8.0,
+      "engineering": 7.3,
+      "sales": 9.6
     },
-    "departments": [
+    "median_hours_saved_per_week_per_person": {
+      "customer support": 3.3,
+      "engineering": 5.5,
+      "sales": 3.3
+    },
+    "records_used": {
+      "customer support": 53,
+      "engineering": 78,
+      "sales": 35
+    }
+  },
+  "departments": [
+    {
+      "department": "Customer Support",
+      "ai_tool": "Zendesk AI",
+      "seats_purchased": 8,
+      "active_users": 8,
+      "monthly_cost": 1250,
+      "productivity_change_pct": 12.0,
+      "total_hours_saved": 150,
+      "rework_hours": 0,
+      "hourly_rate": 30,
+      "error_rate_baseline": 8.0,
+      "error_rate_change_points": -3.5,
+      "utilization_rate": 100,
+      "error_rate_current": 4.5,
+      "value_of_hours_saved": 4500,
+      "rework_cost": 0,
+      "net_value": 3250,
+      "roi_percentage": 260,
+      "cost_per_active_user": 156.25,
+      "status": "success",
+      "alert_color": "green",
+      "trend_metric": "hours_saved",
+      "trend_data": [
         {
-            "department": "Customer Support",
-            "ai_tool": "Zendesk AI",
-            "seats_purchased": 15,
-            "active_users": 14,
-            "monthly_cost": 1250,
-            "total_hours_saved": 150,
-            "hourly_rate": 30,
-            "roi_percentage": 260,
-            "status": "success",
-            "alert_color": "green",
-            "error_rate_change": -3.5,
-            "trend_data": [
-                {
-                    "month": "Jan",
-                    "value": 150.18
-                },
-                {
-                    "month": "Feb",
-                    "value": 157.66
-                },
-                {
-                    "month": "Mar",
-                    "value": 164.96
-                },
-                {
-                    "month": "Apr",
-                    "value": 172.46
-                },
-                {
-                    "month": "May",
-                    "value": 180.02
-                },
-                {
-                    "month": "Jun",
-                    "value": 187.46
-                },
-                {
-                    "month": "Jul",
-                    "value": 195.03
-                },
-                {
-                    "month": "Aug",
-                    "value": 202.52
-                },
-                {
-                    "month": "Sep",
-                    "value": 210.03
-                },
-                {
-                    "month": "Oct",
-                    "value": 217.53
-                },
-                {
-                    "month": "Nov",
-                    "value": 224.86
-                },
-                {
-                    "month": "Dec",
-                    "value": 232.54
-                }
-            ],
-            "analysis_prompt": "Customer Support has a 260% ROI. 14/15 seats active. Saved 150 hours/month. Error rate dropped 3.5%. Generate a short CFO summary praising the ROI and recommending expansion. Note that the time savings are based on estimated ticket handling comparisons."
+          "month": "Jan",
+          "hours_saved": 101.5
         },
         {
-            "department": "Engineering",
-            "ai_tool": "GitHub Copilot",
-            "seats_purchased": 20,
-            "active_users": 19,
-            "monthly_cost": 1000,
-            "total_hours_saved": 87,
-            "rework_hours": 120,
-            "hourly_rate": 50,
-            "roi_percentage": -265,
-            "status": "warning_quality_drop",
-            "alert_color": "red",
-            "error_rate_change": 18.5,
-            "trend_data": [
-                {
-                    "month": "Jan",
-                    "value": 119.98
-                },
-                {
-                    "month": "Feb",
-                    "value": 113.8
-                },
-                {
-                    "month": "Mar",
-                    "value": 108.0
-                },
-                {
-                    "month": "Apr",
-                    "value": 102.08
-                },
-                {
-                    "month": "May",
-                    "value": 95.92
-                },
-                {
-                    "month": "Jun",
-                    "value": 89.9
-                },
-                {
-                    "month": "Jul",
-                    "value": 83.77
-                },
-                {
-                    "month": "Aug",
-                    "value": 77.81
-                },
-                {
-                    "month": "Sep",
-                    "value": 71.92
-                },
-                {
-                    "month": "Oct",
-                    "value": 66.01
-                },
-                {
-                    "month": "Nov",
-                    "value": 59.93
-                },
-                {
-                    "month": "Dec",
-                    "value": 53.97
-                }
-            ],
-            "analysis_prompt": "Engineering has a -265% ROI. High usage (19/20 seats). Saved 87 hours but incurred 120 hours of rework due to bugs. Error rate rose 18.5 points. Generate a strict CFO warning about hidden costs and negative value despite high usage. State clearly that the rework hours are based on QA estimates."
+          "month": "Feb",
+          "hours_saved": 104.7
         },
         {
-            "department": "Sales",
-            "ai_tool": "AI Email Outreach",
-            "seats_purchased": 30,
-            "active_users": 12,
-            "monthly_cost": 1917,
-            "roi_percentage": -100,
-            "status": "waste",
-            "alert_color": "grey",
-            "error_rate_change": 1.6,
-            "trend_data": [
-                {
-                    "month": "Jan",
-                    "value": 4.94
-                },
-                {
-                    "month": "Feb",
-                    "value": 5.05
-                },
-                {
-                    "month": "Mar",
-                    "value": 4.95
-                },
-                {
-                    "month": "Apr",
-                    "value": 4.83
-                },
-                {
-                    "month": "May",
-                    "value": 5.13
-                },
-                {
-                    "month": "Jun",
-                    "value": 4.96
-                },
-                {
-                    "month": "Jul",
-                    "value": 4.98
-                },
-                {
-                    "month": "Aug",
-                    "value": 5.23
-                },
-                {
-                    "month": "Sep",
-                    "value": 5.07
-                },
-                {
-                    "month": "Oct",
-                    "value": 4.94
-                },
-                {
-                    "month": "Nov",
-                    "value": 5.11
-                },
-                {
-                    "month": "Dec",
-                    "value": 5.05
-                }
-            ],
-            "analysis_prompt": "Sales has a -100% ROI. Only 12 out of 30 seats active (under 10% utilization effectively if we count total team size). No measurable productivity impact. Generate a CFO recommendation to cancel the subscription immediately to save £23k/year."
+          "month": "Mar",
+          "hours_saved": 110.8
+        },
+        {
+          "month": "Apr",
+          "hours_saved": 117.0
+        },
+        {
+          "month": "May",
+          "hours_saved": 118.0
+        },
+        {
+          "month": "Jun",
+          "hours_saved": 122.5
+        },
+        {
+          "month": "Jul",
+          "hours_saved": 130.7
+        },
+        {
+          "month": "Aug",
+          "hours_saved": 133.5
+        },
+        {
+          "month": "Sep",
+          "hours_saved": 135.6
+        },
+        {
+          "month": "Oct",
+          "hours_saved": 142.1
+        },
+        {
+          "month": "Nov",
+          "hours_saved": 144.6
+        },
+        {
+          "month": "Dec",
+          "hours_saved": 150
         }
-    ]
+      ]
+    },
+    {
+      "department": "Engineering",
+      "ai_tool": "GitHub Copilot",
+      "seats_purchased": 20,
+      "active_users": 19,
+      "monthly_cost": 1000,
+      "productivity_change_pct": 26.0,
+      "total_hours_saved": 87,
+      "rework_hours": 120,
+      "hourly_rate": 50,
+      "error_rate_baseline": 7.3,
+      "error_rate_change_points": 18.5,
+      "utilization_rate": 95,
+      "error_rate_current": 25.8,
+      "value_of_hours_saved": 4350,
+      "rework_cost": 6000,
+      "net_value": -2650,
+      "roi_percentage": -265,
+      "cost_per_active_user": 52.63,
+      "status": "warning_quality_drop",
+      "alert_color": "red",
+      "trend_metric": "rework_hours",
+      "trend_data": [
+        {
+          "month": "Jan",
+          "rework_hours": 79.5
+        },
+        {
+          "month": "Feb",
+          "rework_hours": 84.5
+        },
+        {
+          "month": "Mar",
+          "rework_hours": 83.8
+        },
+        {
+          "month": "Apr",
+          "rework_hours": 87.8
+        },
+        {
+          "month": "May",
+          "rework_hours": 93.7
+        },
+        {
+          "month": "Jun",
+          "rework_hours": 96.4
+        },
+        {
+          "month": "Jul",
+          "rework_hours": 102.6
+        },
+        {
+          "month": "Aug",
+          "rework_hours": 103.8
+        },
+        {
+          "month": "Sep",
+          "rework_hours": 106.4
+        },
+        {
+          "month": "Oct",
+          "rework_hours": 115.7
+        },
+        {
+          "month": "Nov",
+          "rework_hours": 115.9
+        },
+        {
+          "month": "Dec",
+          "rework_hours": 120
+        }
+      ]
+    },
+    {
+      "department": "Sales",
+      "ai_tool": "AI Email Outreach",
+      "seats_purchased": 30,
+      "active_users": 12,
+      "monthly_cost": 1917,
+      "productivity_change_pct": 1.9,
+      "total_hours_saved": 0,
+      "rework_hours": 0,
+      "hourly_rate": 25,
+      "error_rate_baseline": 9.6,
+      "error_rate_change_points": 1.6,
+      "utilization_rate": 40,
+      "error_rate_current": 11.2,
+      "value_of_hours_saved": 0,
+      "rework_cost": 0,
+      "net_value": -1917,
+      "roi_percentage": -100,
+      "cost_per_active_user": 159.75,
+      "status": "waste",
+      "alert_color": "grey",
+      "trend_metric": "hours_saved",
+      "trend_data": [
+        {
+          "month": "Jan",
+          "hours_saved": 0.0
+        },
+        {
+          "month": "Feb",
+          "hours_saved": 0.0
+        },
+        {
+          "month": "Mar",
+          "hours_saved": 0.0
+        },
+        {
+          "month": "Apr",
+          "hours_saved": 0.0
+        },
+        {
+          "month": "May",
+          "hours_saved": 0.0
+        },
+        {
+          "month": "Jun",
+          "hours_saved": 0.0
+        },
+        {
+          "month": "Jul",
+          "hours_saved": 0.0
+        },
+        {
+          "month": "Aug",
+          "hours_saved": 0.0
+        },
+        {
+          "month": "Sep",
+          "hours_saved": 0.0
+        },
+        {
+          "month": "Oct",
+          "hours_saved": 0.0
+        },
+        {
+          "month": "Nov",
+          "hours_saved": 0.0
+        },
+        {
+          "month": "Dec",
+          "hours_saved": 0.0
+        }
+      ]
+    }
+  ]
 }
