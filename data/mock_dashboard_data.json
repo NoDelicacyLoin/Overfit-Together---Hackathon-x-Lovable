@@ -21,51 +21,51 @@
             "trend_data": [
                 {
                     "month": "Jan",
-                    "value": 149.94
+                    "value": 150.18
                 },
                 {
                     "month": "Feb",
-                    "value": 157.32
+                    "value": 157.66
                 },
                 {
                     "month": "Mar",
-                    "value": 165.03
+                    "value": 164.96
                 },
                 {
                     "month": "Apr",
-                    "value": 172.57
+                    "value": 172.46
                 },
                 {
                     "month": "May",
-                    "value": 180.0
+                    "value": 180.02
                 },
                 {
                     "month": "Jun",
-                    "value": 187.65
+                    "value": 187.46
                 },
                 {
                     "month": "Jul",
-                    "value": 195.05
+                    "value": 195.03
                 },
                 {
                     "month": "Aug",
-                    "value": 202.5
+                    "value": 202.52
                 },
                 {
                     "month": "Sep",
-                    "value": 209.87
+                    "value": 210.03
                 },
                 {
                     "month": "Oct",
-                    "value": 217.59
+                    "value": 217.53
                 },
                 {
                     "month": "Nov",
-                    "value": 225.21
+                    "value": 224.86
                 },
                 {
                     "month": "Dec",
-                    "value": 232.62
+                    "value": 232.54
                 }
             ],
             "analysis_prompt": "Customer Support has a 260% ROI. 14/15 seats active. Saved 150 hours/month. Error rate dropped 3.5%. Generate a short CFO summary praising the ROI and recommending expansion. Note that the time savings are based on estimated ticket handling comparisons."
@@ -86,51 +86,51 @@
             "trend_data": [
                 {
                     "month": "Jan",
-                    "value": 120.03
+                    "value": 119.98
                 },
                 {
                     "month": "Feb",
-                    "value": 113.9
+                    "value": 113.8
                 },
                 {
                     "month": "Mar",
-                    "value": 108.03
+                    "value": 108.0
                 },
                 {
                     "month": "Apr",
-                    "value": 102.02
+                    "value": 102.08
                 },
                 {
                     "month": "May",
-                    "value": 95.82
+                    "value": 95.92
                 },
                 {
                     "month": "Jun",
-                    "value": 89.93
+                    "value": 89.9
                 },
                 {
                     "month": "Jul",
-                    "value": 84.1
+                    "value": 83.77
                 },
                 {
                     "month": "Aug",
-                    "value": 77.88
+                    "value": 77.81
                 },
                 {
                     "month": "Sep",
-                    "value": 71.89
+                    "value": 71.92
                 },
                 {
                     "month": "Oct",
-                    "value": 66.05
+                    "value": 66.01
                 },
                 {
                     "month": "Nov",
-                    "value": 60.04
+                    "value": 59.93
                 },
                 {
                     "month": "Dec",
-                    "value": 54.07
+                    "value": 53.97
                 }
             ],
             "analysis_prompt": "Engineering has a -265% ROI. High usage (19/20 seats). Saved 87 hours but incurred 120 hours of rework due to bugs. Error rate rose 18.5 points. Generate a strict CFO warning about hidden costs and negative value despite high usage. State clearly that the rework hours are based on QA estimates."
@@ -148,51 +148,51 @@
             "trend_data": [
                 {
                     "month": "Jan",
-                    "value": 5.14
+                    "value": 4.94
                 },
                 {
                     "month": "Feb",
-                    "value": 4.99
+                    "value": 5.05
                 },
                 {
                     "month": "Mar",
-                    "value": 4.79
+                    "value": 4.95
                 },
                 {
                     "month": "Apr",
-                    "value": 4.99
+                    "value": 4.83
                 },
                 {
                     "month": "May",
-                    "value": 5.11
-                },
-                {
-                    "month": "Jun",
-                    "value": 5.21
-                },
-                {
-                    "month": "Jul",
-                    "value": 4.99
-                },
-                {
-                    "month": "Aug",
                     "value": 5.13
                 },
                 {
+                    "month": "Jun",
+                    "value": 4.96
+                },
+                {
+                    "month": "Jul",
+                    "value": 4.98
+                },
+                {
+                    "month": "Aug",
+                    "value": 5.23
+                },
+                {
                     "month": "Sep",
-                    "value": 5.16
+                    "value": 5.07
                 },
                 {
                     "month": "Oct",
-                    "value": 5.06
+                    "value": 4.94
                 },
                 {
                     "month": "Nov",
-                    "value": 5.02
+                    "value": 5.11
                 },
                 {
                     "month": "Dec",
-                    "value": 5.01
+                    "value": 5.05
                 }
             ],
             "analysis_prompt": "Sales has a -100% ROI. Only 12 out of 30 seats active (under 10% utilization effectively if we count total team size). No measurable productivity impact. Generate a CFO recommendation to cancel the subscription immediately to save £23k/year."
