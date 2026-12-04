@@ -1,79 +1,63 @@
 # Overfit Together — WMG × Lovable Hackathon
 
-Team repository for Challenge 06: original hackathon materials, team specifications, research and the Clarity prototype.
+Challenge 06: **Clarity**, an AI investment review prototype for comparing adoption, operating effort, estimated value and quality, then assigning evidence collection for the next decision.
 
-## Team materials
+## Team navigation
 
-- [Official hackathon materials](resources/README.md): organiser-provided event guide and challenge release sheet, with original filenames.
-- [Team specifications](docs/team-specs/README.md): the original Word and PDF specs supplied by the team.
+| Folder | Contents |
+| --- | --- |
+| [Hackathon materials](docs/hackathon-materials/README.md) | Original organiser-provided event guide and challenges |
+| [Team specifications](docs/team-specs/README.md) | Original team-provided Word and PDF specs |
+| [Application specification](docs/application/product-spec.md) | Combined product, metrics and data contract |
+| [Implementation](docs/application/implementation.md) | Application architecture and configuration |
+| [Demo](docs/demo/README.md) | Presentation guide, screenshots and sample reports |
+| [Data](data/README.md) | Team datasets and preparation code |
 
-## Clarity prototype
+## Run Clarity
 
-Overfit Together's WMG × Lovable Challenge 06 prototype. Clarity helps a CFO compare AI adoption, operating effort, estimated value and independent quality checks, then assign the evidence needed for the next review.
-
-![Clarity investment review](docs/assets/clarity-demo/investment-review.jpg)
-
-## Run
-
-Use a Node.js version compatible with Vite 8. From the repository root:
+From the repository root, with a Node.js version compatible with Vite 8:
 
 ```sh
-npm ci
-npm start
+npm --prefix app ci
+npm --prefix app start
 ```
 
-Open **http://127.0.0.1:5173**. The launcher also starts the local API on port **8787**. Ctrl+C stops both. Choose **Load Northwind Demo** to begin; the company menu offers **Reset Demo**. The [demo guide](docs/demo-guide.md) provides a short presentation path.
+Open **http://127.0.0.1:5173**. The launcher starts the frontend on **5173** and the backend on **8787**; Ctrl+C stops both. Choose **Load Northwind Demo** or **Reset Demo** to begin.
 
-The default **Template only (offline)** mode runs the complete decision workflow without a model key. For optional live evidence plans, copy `.env.example` to `.env`, enter your provider settings, then restart `npm start`. Keys stay on the server; `.env` is ignored. Use ordinary variable names such as `AI_API_KEY`, never a `VITE_` secret. Only eligible synthetic aggregates can be sent to the provider.
+The root `index.html` is the browser entry. Double-clicking that file does not start the application services; start them with the command above, then use the local URL.
 
-Dependencies, build output and local verification artifacts are excluded from Git. The project npm cache and generated outputs live under `.codex/temp/`. On the project's Windows working copy, keep the repository and any explicitly configured temporary directories on F:.
-
-## Demo workflow
-
-1. Review the three departments. High adoption can coexist with negative value; positive finance can coexist with a quality warning.
-2. Open Support: **£3,000 − £150 review − £1,150 rework − £1,500 tool = £200**. Compare the 35-minute assumption with the 39-minute financial break-even point.
-3. Prepare a department brief. Financial facts come from code; optional AI proposes collection methods and questions. Required boundaries and AI suggestions are attributed separately.
-4. Explicitly save a follow-up with an owner and review date. Supply new evidence or a clearly labelled demo assumption, link the new evaluation, then record the CFO's review.
-5. Download a department or portfolio report. Unknown values and incomplete financial scope remain explicit.
-
-Northwind, its collaborators, inputs and policies are fictional. This is a local shared-device prototype with demo identities. Estimated capacity value is not realised cash savings or causal ROI. It does not execute budget, subscription or access changes.
-
-## Documentation
-
-| Read | Purpose |
-| --- | --- |
-| [Demo guide](docs/demo-guide.md) | Presentation flow, role handoff and export |
-| [Team specification originals](docs/team-specs/README.md) | Original team-provided Word and PDF documents |
-| [Application specification](docs/product-spec.md) | AI-assisted base metrics, data and product contract |
-| [Implementation](docs/implementation.md) | Current architecture, data intake, provider and persistence |
-| [Official hackathon materials](resources/README.md) | Organiser-provided event and challenge documents |
-| [Historical research](research/legacy-dashboard/README.md) | Earlier data work, clearly separated from the application |
-
-Presentation backups: [Support explanation](docs/assets/clarity-demo/support-explanation.jpg), [four-page brief](docs/assets/clarity-demo/support-decision-brief.pdf), [text handoff](docs/assets/clarity-demo/support-decision-brief.txt).
+**Template only (offline)** is the default and needs no model key. For optional live evidence plans, create a repository-root `.env` using `app/.env.example` as the template, then restart. Existing `.env` files can remain in place. Credentials are backend-only and excluded from Git; only eligible synthetic aggregates can be sent to a provider.
 
 ## Repository layout
 
 ```text
-src/                    React UI, domain calculations and local state
-server/                 Server-only model adapter and API
-public/templates/       Current CSV/JSON import examples
-tests/                  Automated domain, workflow and provider checks
-scripts/                Start, fingerprint and local browser-test helpers
-docs/team-specs/         Original team-provided specifications
-docs/                   Application documentation and presentation assets
-resources/hackathon/    Original organiser-provided materials
-research/legacy-dashboard/  Earlier code and data; not loaded by the app
+index.html                Browser entry
+app/
+  frontend/               Browser UI and downloadable templates
+  backend/                API and model adapter
+  shared/                 Common metrics, rules and brief contracts
+  tests/                  Automated checks
+  tools/                  Application launcher and development helpers
+  config/                 Build, type and lint configuration
+docs/
+  hackathon-materials/    Organiser-provided originals
+  team-specs/             Team specification originals
+  application/            Application specification and implementation notes
+  demo/                   Demo guide and presentation assets
+data/
+  datasets/               Team research data and source notes
+  code/                   Data preparation and exploration scripts
 ```
-
-Personal notes, agent planning, review iterations, credentials, dependencies and generated build/test output stay local. Git does not automatically synchronise browser data, the team's main Lovable project or a personal knowledge base.
 
 ## Development
 
 ```sh
-npm test
-npm run typecheck
-npm run lint
-npm run build
+npm --prefix app test
+npm --prefix app run typecheck
+npm --prefix app run lint
+npm --prefix app run build
 ```
 
-Build output is `.codex/temp/delivery/dist/`. `npm run preview` serves it on port 4173; `npm run dev` and `npm run server` can run the two development processes separately.
+Generated output stays under `.codex/temp/`. Personal notes, credentials, dependencies, Loop files and internal review records stay out of Git.
+
+Northwind, its identities, inputs and policies are fictional. This is a local demonstrator; capacity value is not realised cash savings or causal ROI. It does not execute budget, subscription or access changes. Git does not automatically synchronise browser data or the team's main Lovable project.
