@@ -72,7 +72,7 @@ The final saved model report has no invented review or follow-up: earlier action
 
 Clarity connects inspectable calculations, financial sensitivity, independent quality checks and owned evidence collection. AI suggests methods and questions; code supplies the required measurement boundaries. The UI and exports distinguish **Required boundary** from **AI suggestion**. An AI proposal is not collected evidence, a verified root cause or an investment decision.
 
-The [release validation](validation.md) records the final automated checks, independent reviews and genuine synthetic Support provider/cache verification. A saved cached report can be shown without generating another response. Backend restarts clear the service cache; a later live request can be a new provider call.
+A saved cached report can be shown without generating another response. Backend restarts clear the service cache; a later live request can be a new provider call.
 
 Use the [dashboard screenshot](assets/clarity-demo/investment-review.jpg), [Support explanation](assets/clarity-demo/support-explanation.jpg), [four-page brief](assets/clarity-demo/support-decision-brief.pdf) and [text handoff](assets/clarity-demo/support-decision-brief.txt) as presentation backups.
 

@@ -1,11 +1,8 @@
-# Source materials
+# Official hackathon materials
 
-Original event and team documents are preserved under `briefs/`:
+The organiser-provided documents are preserved under `hackathon/`, with their original filenames and contents:
 
-- [Event guide](briefs/event-guide.pdf)
-- [Challenge release sheet](briefs/challenges.pdf)
-- [Team product brief](briefs/team-product-brief.docx)
-- [Team technical specification](briefs/team-technical-spec.pdf)
-- [Original Loop notes](briefs/team-notes.loop) — binary Microsoft Loop material; requires a compatible application.
+- [Build Your Startup with Lovable Hackathon.pdf](hackathon/Build%20Your%20Startup%20with%20Lovable%20Hackathon.pdf)
+- [Lovable_Hackathon_Challenge_Release_Sheet.pdf](hackathon/Lovable_Hackathon_Challenge_Release_Sheet.pdf)
 
-These are source documents, not current application instructions. Start with the repository [README](../README.md) and [current documentation](../docs/implementation.md). Earlier data experiments are separately labelled in [research/legacy-dashboard](../research/legacy-dashboard/README.md).
+Team-authored specifications have their own [directory and index](../docs/team-specs/README.md). The repository [README](../README.md) links to the application and its documentation.

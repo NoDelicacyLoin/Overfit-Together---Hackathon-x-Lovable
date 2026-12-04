@@ -1,6 +1,6 @@
 # Clarity implementation and local handoff notes
 
-These notes describe the current Clarity architecture, data contracts and local runtime. Start with the [product specification](product-spec.md), [demo guide](demo-guide.md) and [release validation](validation.md).
+These notes describe the current Clarity architecture, data contracts and local runtime. Start with the [product specification](product-spec.md) and [demo guide](demo-guide.md).
 
 ## Start and configure
 
@@ -114,12 +114,12 @@ Invalid saved content pauses automatic saving and offers **Download saved data**
 
 Department and portfolio downloads preserve readable scope, figures, limitations and review context. The department handoff includes the plan's method/question/pitfall/return condition. **Activity and handoff records → Export full audit and handoff** includes active/saved workspaces, evaluation/rule history, memos/plans, evidence reviews, accounting confirmation, actions and raw import context. Files are explicit downloads; no email, chat or cloud message is sent.
 
-Printing opens the report-only preview before native printing. The final genuine model report is a 72,627-byte, four-page A4 PDF. The owner and independent reviewers inspected all rendered pages: facts, review/scope disclosure, Operations plan and Quality plan retain readable attribution with no clipping or grey artifact. [Deliverable PDF](assets/clarity-demo/support-decision-brief.pdf) and [actual text handoff](assets/clarity-demo/support-decision-brief.txt) are retained under docs/assets/clarity-demo. Text is the actual 5,622-byte download. The earlier repaired three-page offline PDF is separate evidence, not a substitute for this model report. Physical printing was not tested.
+Printing opens the report-only preview before native printing. A sample [four-page PDF](assets/clarity-demo/support-decision-brief.pdf) and [text handoff](assets/clarity-demo/support-decision-brief.txt) are available as presentation backups.
 
 The UI log is append-only, not tamper-proof storage. Names are demo actor records, not authenticated signatures. Retain files on F: and exclude secrets, personal/ and disposable artifacts from public packages.
 
 ## Verification and maintenance
 
-Run `npm test`, `npm run typecheck`, `npm run lint` and `npm run build` from the repository root. The [release validation](validation.md) records the tested source and the distinction between the real provider transaction and later offline revalidation.
+Run `npm test`, `npm run typecheck`, `npm run lint` and `npm run build` from the repository root.
 
 The [legacy research](../research/legacy-dashboard/README.md) is preserved separately and does not feed current fixtures or calculations. The main Lovable project remains owned by the designated teammate; a Git push does not synchronise it automatically. Keys, personal notes, local planning and generated build/test output are excluded from version control.

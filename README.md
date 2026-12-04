@@ -1,4 +1,13 @@
-# Clarity — AI investment review
+# Overfit Together — WMG × Lovable Hackathon
+
+Team repository for Challenge 06: original hackathon materials, team specifications, research and the Clarity prototype.
+
+## Team materials
+
+- [Official hackathon materials](resources/README.md): organiser-provided event guide and challenge release sheet, with original filenames.
+- [Team specifications](docs/team-specs/README.md): the original Word and PDF specs supplied by the team.
+
+## Clarity prototype
 
 Overfit Together's WMG × Lovable Challenge 06 prototype. Clarity helps a CFO compare AI adoption, operating effort, estimated value and independent quality checks, then assign the evidence needed for the next review.
 
@@ -34,10 +43,10 @@ Northwind, its collaborators, inputs and policies are fictional. This is a local
 | Read | Purpose |
 | --- | --- |
 | [Demo guide](docs/demo-guide.md) | Presentation flow, role handoff and export |
-| [Product specification](docs/product-spec.md) | Base metrics, data and product contract |
+| [Team specification originals](docs/team-specs/README.md) | Original team-provided Word and PDF documents |
+| [Application specification](docs/product-spec.md) | AI-assisted base metrics, data and product contract |
 | [Implementation](docs/implementation.md) | Current architecture, data intake, provider and persistence |
-| [Validation](docs/validation.md) | Final checks, independent review and sanitised evidence |
-| [Source materials](resources/README.md) | Original event and team documents |
+| [Official hackathon materials](resources/README.md) | Organiser-provided event and challenge documents |
 | [Historical research](research/legacy-dashboard/README.md) | Earlier data work, clearly separated from the application |
 
 Presentation backups: [Support explanation](docs/assets/clarity-demo/support-explanation.jpg), [four-page brief](docs/assets/clarity-demo/support-decision-brief.pdf), [text handoff](docs/assets/clarity-demo/support-decision-brief.txt).
@@ -50,8 +59,9 @@ server/                 Server-only model adapter and API
 public/templates/       Current CSV/JSON import examples
 tests/                  Automated domain, workflow and provider checks
 scripts/                Start, fingerprint and local browser-test helpers
-docs/                   Current team documentation and presentation assets
-resources/briefs/       Original event and team source documents
+docs/team-specs/         Original team-provided specifications
+docs/                   Application documentation and presentation assets
+resources/hackathon/    Original organiser-provided materials
 research/legacy-dashboard/  Earlier code and data; not loaded by the app
 ```
 
@@ -66,4 +76,4 @@ npm run lint
 npm run build
 ```
 
-The reviewed application passed **319 tests** plus typecheck, lint and build; see [validation](docs/validation.md). Build output is `.codex/temp/delivery/dist/`. `npm run preview` serves it on port 4173; `npm run dev` and `npm run server` can run the two development processes separately.
+Build output is `.codex/temp/delivery/dist/`. `npm run preview` serves it on port 4173; `npm run dev` and `npm run server` can run the two development processes separately.

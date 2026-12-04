@@ -4,7 +4,7 @@
 
 本文整合 Prarthana 的《Product Specification and Data Model: AI ROI Verdict Engine》、商业定位 Word 和 Zijian 在聊天中的指标及客服场景讨论。它是 v2 实施提案，不代表所有成员已逐项签字。以下默认配置用于可运行演示，不是行业标准。原文件保留不改。
 
-> Base v2 product and metrics contract. See [implementation](implementation.md) for the current Clarity screens, evidence plans and review workflow, and [validation](validation.md) for the release checks.
+> Base v2 product and metrics contract. See [implementation](implementation.md) for the current Clarity screens, evidence plans and review workflow.
 
 ## 1. Product goal 与明确边界
 
@@ -276,7 +276,7 @@ Audit 首版为本地 append-only事件记录和可导出 JSON，不宣称防篡
 | RAG、pgvector、hash chain、07:00 agent | 首版条款lookup与事件记录即可；延期复杂基础设施，不自动执行动作 |
 | 一pilot一个verdict | 修正为pilot对应多次评估快照，保留历史及输入版本 |
 
-参考输入：[Prarthana 原技术 spec](../resources/briefs/team-technical-spec.pdf)、[商业定位](../resources/briefs/team-product-brief.docx)。客服系统字段与真实劳动时间区别参见 [Zendesk metrics](https://support.zendesk.com/hc/en-us/articles/4408827693594-Metrics-and-attributes-for-Zendesk-Support) 与 [Time Tracking](https://support.zendesk.com/hc/en-us/articles/4408822487450-Using-the-Time-Tracking-app)；这些资料支持场景设计，不提供本demo的公司数据。
+参考输入：[Prarthana 原技术 spec](team-specs/Product%20Specification%20and%20Data%20Model%20AI%20ROI%20Verdict%20Engine%20%282%29.pdf)、[商业定位](team-specs/Lovable%20Hackathon.docx)。客服系统字段与真实劳动时间区别参见 [Zendesk metrics](https://support.zendesk.com/hc/en-us/articles/4408827693594-Metrics-and-attributes-for-Zendesk-Support) 与 [Time Tracking](https://support.zendesk.com/hc/en-us/articles/4408822487450-Using-the-Time-Tracking-app)；这些资料支持场景设计，不提供本demo的公司数据。
 
 ## 14. 可直接复制的实施指令
 
