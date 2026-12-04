@@ -1,0 +1,15 @@
+/*
+  Clarity, design B: "the monitor".
+
+  A second visual language on the same markup as design A ("the review file"), kept for comparison.
+  It applies on screen only, and only when <html data-design="b"> is set (see main.tsx).
+  Print, and any page without that attribute, stay design A.
+
+  Design C (styles-c/) keeps this layout and components and brings its own palette, type and dashboard,
+  so shell.css, components.css and pages.css apply to both; tokens.css is design B's alone.
+*/
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./shell.css";
+@import "./components.css";
+@import "./pages.css";
