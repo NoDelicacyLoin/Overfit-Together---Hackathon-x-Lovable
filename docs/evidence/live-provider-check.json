@@ -1,0 +1,40 @@
+{
+  "source_fingerprint": "f00df126d3a7fc7b79e36ff814ddead6de45b92c1303af65b8394a7413ba9ebd",
+  "first": {
+    "http": 200,
+    "mode": "live",
+    "elapsed_ms": 1984,
+    "evaluation_id": "ev-support-2026-11-87ec5081",
+    "prompt_version": "cfo-brief-v3.3-provider-shape-procedure",
+    "origin": "model",
+    "step_count": 2,
+    "reason": null,
+    "validation_diagnostics": [],
+    "provider_responses": [
+      {
+        "attempt": 1,
+        "http_content_type": "json",
+        "envelope_type": "object",
+        "choices_count": 1,
+        "content_type": "string",
+        "content_length": 2108,
+        "finish_reason": "stop",
+        "refusal_present": false,
+        "format": "object_text"
+      }
+    ]
+  },
+  "cached": {
+    "http": 200,
+    "mode": "cached",
+    "evaluation_id": "ev-support-2026-11-87ec5081",
+    "origin": "model",
+    "plan_equal": true
+  },
+  "facts": {
+    "net": 200,
+    "roi": 7.142857142857143,
+    "quality": "Warning"
+  },
+  "note": "One necessary synthetic Support generation, then matching cache check; no credentials read by this verification script."
+}

@@ -1,0 +1,50 @@
+Clarity — department decision brief
+Northwind SaaS / Customer Support / 2026-11
+cached
+
+Findings
+Synthetic demo. Net capacity value is £200.00; Estimated Productivity ROI is 7.14%. Tool-seat adoption is 80.00% (minimum 10.00%). Quality Warning remains independent of the financial result. QA comparison: baseline 4.00%, current 10.00%, change 6.00 pp. Configured limits: rate 8.00%, increase 5.00 pp, sample ≥100.00 tasks/group, critical ≤0.00 tasks; checked 200/200, critical 0.
+Evidence: net_value, productivity_roi_pct, adoption_pct, baseline_error_rate_pct, current_error_rate_pct, error_change_pp
+Policy: support:demo-policy-v1:adoption_min_pct, support:demo-policy-v1:max_error_increase_pp, support:demo-policy-v1:max_error_rate_pct, support:demo-policy-v1:min_checked_per_group, support:demo-policy-v1:max_critical_errors
+
+Hidden costs & uncertainty
+Total included cost is £2,800.00, including additional labour valued at £1,300.00. Tested low/high rework net values are £950.00 / -£550.00; break-even is 39.00 minutes/correction. This range is an assumption test, not a probability. Capacity value is not cash return or a causal effect; unmeasured non-labour losses are excluded.
+Evidence: total_cost, labour_cost, net_value, minutes_break_even
+Policy: support:demo-policy-v1:max_error_increase_pp, support:demo-policy-v1:max_error_rate_pct, support:demo-policy-v1:min_checked_per_group, support:demo-policy-v1:max_critical_errors
+
+Recommended next step
+Fix: Review quality and assumptions. Record total correction minutes per distinct task and review the independent QA sample. Record a human review before expansion.
+Evidence: baseline_error_rate_pct, current_error_rate_pct, error_change_pp, net_value, adoption_pct
+Policy: support:demo-policy-v1:max_error_increase_pp, support:demo-policy-v1:max_error_rate_pct, support:demo-policy-v1:min_checked_per_group, support:demo-policy-v1:max_critical_errors, support:demo-policy-v1:adoption_min_pct
+Evidence collection plan (model)
+Replace the correction-time assumption with task evidence — Operations
+Why: The financial comparison depends on total hands-on effort per distinct corrected task, not the number of editing rounds.
+Collect: Record cumulative hands-on correction minutes per distinct task across every editing round; retain a comparable baseline. Record every distinct correction edit task inside the operational log to match the baseline task scope.
+Ask: What is the recorded edit correction duration for each distinct task within the current baseline scope?
+Avoid: Avoid treating reopened status as an error or correction duration; calendar elapsed time is not hands-on labour. Do not treat repeat editing rounds or calendar scope as a distinct correction task.
+Reassess: Reassess sourced timing and retain the independent Quality gate for human review. Review the source log before any human review.
+Contribution boundary: the combined guidance above includes fixed application measurement boundaries. AI additions only:
+Collect: Record every distinct correction edit task inside the operational log to match the baseline task scope.
+Ask: What is the recorded edit correction duration for each distinct task within the current baseline scope?
+Avoid: Do not treat repeat editing rounds or calendar scope as a distinct correction task.
+Reassess: Review the source log before any human review.
+Required evidence: Distinct task ID and cumulative hands-on correction minutes; Distinct current tasks confirmed to need correction; Baseline total rework labour hours; Approved total correction minutes per distinct task range
+Method: correction_task_timing; evaluation ev-support-2026-11-87ec5081
+
+Check quality independently of correction timing — Quality
+Why: Error definitions and comparable checked tasks support the independent quality gate; correction activity is a different denominator.
+Collect: Use independent baseline and current checked-task samples with the same task and error definition; record confirmed critical classifications separately. Collect checked tasks using a standardized error definition to ensure baseline comparability across critical classifications.
+Ask: Does the checked task definition maintain error comparability across critical groups?
+Avoid: Keep checked-task errors, distinct correction tasks and reopened events as separate denominators. Avoid mixing error denominators with correction task definitions.
+Reassess: Review the applicable configured policy; task completion does not clear a quality warning. Reassess the QA definition policy during human review.
+Contribution boundary: the combined guidance above includes fixed application measurement boundaries. AI additions only:
+Collect: Collect checked tasks using a standardized error definition to ensure baseline comparability across critical classifications.
+Ask: Does the checked task definition maintain error comparability across critical groups?
+Avoid: Avoid mixing error denominators with correction task definitions.
+Reassess: Reassess the QA definition policy during human review.
+Required evidence: Baseline distinct checked tasks with errors; Baseline distinct checked tasks; Current distinct checked tasks with errors; Current distinct checked tasks; Current confirmed critical-error tasks; Documented task and error definition; Confirmed comparability of the QA groups; Independent checked-task IDs and error classifications
+Method: qa_definition_review; evaluation ev-support-2026-11-87ec5081
+Evaluation ev-support-2026-11-87ec5081
+Capacity estimate, not realised cash savings or causal ROI.
+Human reviews: []
+Follow-ups: Not assigned
