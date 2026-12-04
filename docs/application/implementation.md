@@ -29,6 +29,7 @@ Template only (offline) is the default and displays **Offline template**. A fail
 | `app/shared/contracts/` | Brief types, deterministic financial sections, measurement-plan contract and local guidance. |
 | `app/frontend/src/api/brief.ts` | Client requests, response matching/cancellation and fallback. |
 | `app/backend/src/` | Source recalculation, synthetic allowlist, model adapter, validation, retry/timeout and cache. |
+| `app/frontend/src/styles/`, `display.tsx` | Visual layer: design tokens, bundled typefaces, component and view styles, display-only figure helpers. See [visual design](visual-design.md). |
 | `app/config/` | Vite, TypeScript and lint configuration. |
 
 Formula version remains **productivity-v2.2**. Current policy engine is **policy-v2.4-independent-adoption**. The new plan prompt/schema is **cfo-brief-v3.3-provider-shape-procedure**. Older reports without saved plans stay readable and are identified as earlier output; generating a current brief creates a new plan.

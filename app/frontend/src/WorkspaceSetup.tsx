@@ -5,7 +5,6 @@ import {
   workspaceErrors,
 } from "./workspace";
 import type { WorkspaceDraft, WorkspaceRelationship } from "./workspace";
-import "./workspace.css";
 
 export function WorkspaceSetup({
   draft,

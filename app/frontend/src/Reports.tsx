@@ -12,6 +12,7 @@ import { aggregateEvaluations } from "../../shared/domain";
 import type { PortfolioReport } from "../../shared/domain/product";
 import { decisionPlan, pilotContext, clauseNames } from "../../shared/domain/product";
 import { money, percent, dateTime } from "../../shared/format";
+import { Fig } from "./display";
 import { metricNames, Badge } from "./ui";
 import { MoneyBridge } from "./DecisionExplanation";
 import { download } from "./state";
@@ -442,7 +443,9 @@ export function PortfolioReportView({
                     ? "Known financial subset value"
                     : "Estimated net capacity value"}
                 </span>
-                <strong>{money(savedSummary.metrics.net_value.value)}</strong>
+                <strong>
+                  <Fig>{money(savedSummary.metrics.net_value.value)}</Fig>
+                </strong>
               </div>
               <div>
                 <span>
@@ -450,7 +453,9 @@ export function PortfolioReportView({
                     ? "Accounted cost of subset"
                     : "Total accounted cost"}
                 </span>
-                <strong>{money(savedSummary.metrics.total_cost.value)}</strong>
+                <strong>
+                  <Fig>{money(savedSummary.metrics.total_cost.value)}</Fig>
+                </strong>
               </div>
               <div>
                 <span>
@@ -459,7 +464,9 @@ export function PortfolioReportView({
                     : "Productivity ROI"}
                 </span>
                 <strong>
-                  {percent(savedSummary.metrics.productivity_roi_pct.value)}
+                  <Fig>
+                    {percent(savedSummary.metrics.productivity_roi_pct.value)}
+                  </Fig>
                 </strong>
               </div>
               <div>
@@ -486,10 +493,10 @@ export function PortfolioReportView({
                         className="inline-value no-print"
                         onClick={() => onInspect(e.evaluation_id, "net_value")}
                       >
-                        {money(e.metrics.net_value.value)}
+                        <Fig>{money(e.metrics.net_value.value)}</Fig>
                       </button>
                       <strong className="print-only">
-                        {money(e.metrics.net_value.value)}
+                        <Fig>{money(e.metrics.net_value.value)}</Fig>
                       </strong>
                     </div>
                     <p>

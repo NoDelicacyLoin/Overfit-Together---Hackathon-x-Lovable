@@ -10,6 +10,7 @@ Challenge 06: **Clarity**, an AI investment review prototype for comparing adopt
 | [Team specifications](docs/team-specs/README.md) | Original team-provided Word and PDF specs |
 | [Application specification](docs/application/product-spec.md) | Combined product, metrics and data contract |
 | [Implementation](docs/application/implementation.md) | Application architecture and configuration |
+| [Visual design](docs/application/visual-design.md) | Design rules, tokens and where the styles live |
 | [Demo](docs/demo/README.md) | Presentation guide, screenshots and sample reports |
 | [Data](data/README.md) | Team datasets and preparation code |
 

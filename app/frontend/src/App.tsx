@@ -12,7 +12,6 @@ import {
   Download,
   Printer,
   ChevronDown,
-  Aperture,
   Check,
   LoaderCircle,
   X,
@@ -40,6 +39,7 @@ import {
 } from "./state";
 import type { AppState, SavedWorkspace } from "./state";
 import { Badge, EvidenceDrawer } from "./ui";
+import { ClarityMark } from "./display";
 import { PortfolioEvidence } from "./PortfolioEvidence";
 import { DataPrep } from "./DataPrep";
 import type { ImportConfirmation } from "./DataPrep";
@@ -760,7 +760,7 @@ export default function App() {
           }}
         >
           <span className="brand-icon">
-            <Aperture size={24} />
+            <ClarityMark size={20} />
           </span>
           <span>
             Clarity<strong>Investment review</strong>

@@ -12,6 +12,8 @@ import type { EvidenceReview } from "../../shared/domain/product";
 import { decisionPlan, pilotContext } from "../../shared/domain/product";
 import { money, number, percent, dateTime } from "../../shared/format";
 import { Badge, MetricTile, StateCard, tone } from "./ui";
+import { Fig, typo, useDesign } from "./display";
+import { AnswerBoard, departmentSlot } from "./AnswerBoard";
 import {
   MoneyBridge,
   ReworkBasis,
@@ -55,6 +57,13 @@ export function DecisionBoard({
       (a.metrics.net_value.value ?? Infinity) -
         (b.metrics.net_value.value ?? Infinity),
   );
+  const design = useDesign();
+  // Portfolio benefit against cost, drawn on one scale under the headline figure (complete records only).
+  const benefitAll = partial ? null : summary.metrics.time_benefit.value,
+    costAll = partial ? null : summary.metrics.total_cost.value,
+    scaleAll = Math.max(benefitAll ?? 0, costAll ?? 0, 1),
+    coveredAll = Math.min(benefitAll ?? 0, costAll ?? 0),
+    shareAll = (n: number) => `${(100 * Math.max(n, 0)) / scaleAll}%`;
   return (
     <div className="stack decision-board">
       <div className="page-title">
@@ -79,52 +88,112 @@ export function DecisionBoard({
             : "portfolio report"}
         </button>
       </div>
-      <div className="review-summary">
-        <button onClick={() => onInspect("net_value")}>
-          <span>
-            {partial
-              ? "Known financial subset value"
-              : "Estimated net capacity value"}
-          </span>
-          <strong
-            className={
-              (summary.metrics.net_value.value ?? 0) < 0 ? "negative" : ""
-            }
-          >
-            {money(summary.metrics.net_value.value)}
-          </strong>
-        </button>
-        <div>
-          <span>
-            Known AI spend
-            {partial
-              ? ` · ${evaluations.filter((e) => e.metrics.ai_cost.value !== null).length} records`
-              : ""}
-          </span>
-          <strong>{money(summary.metrics.ai_cost.value)}</strong>
+      {design === "c" ? (
+        <AnswerBoard
+          bundle={bundle}
+          evaluations={evaluations}
+          ranked={ranked}
+          summary={summary}
+          partial={partial}
+          onOpen={onOpen}
+          onPolicy={onPolicy}
+          onInspect={onInspect}
+        />
+      ) : (
+        <div className="review-summary">
+          <button onClick={() => onInspect("net_value")}>
+            <span>
+              {partial
+                ? "Known financial subset value"
+                : "Estimated net capacity value"}
+            </span>
+            <strong
+              className={
+                (summary.metrics.net_value.value ?? 0) < 0 ? "negative" : ""
+              }
+            >
+              <Fig>{money(summary.metrics.net_value.value)}</Fig>
+            </strong>
+            {benefitAll !== null && costAll !== null && (
+              <span className="benefit-cost summary-bars">
+                <span>
+                  <span className="bc-track">
+                    <i
+                      className="covered"
+                      style={{ width: shareAll(coveredAll) }}
+                    />
+                    <i
+                      className="gain"
+                      style={{ width: shareAll(benefitAll - coveredAll) }}
+                    />
+                  </span>
+                  <em>{money(benefitAll)} benefit</em>
+                </span>
+                <span>
+                  <span className="bc-track">
+                    <i
+                      className="cost"
+                      style={{ width: shareAll(coveredAll) }}
+                    />
+                    <i
+                      className="loss"
+                      style={{ width: shareAll(costAll - coveredAll) }}
+                    />
+                  </span>
+                  <em>{money(costAll)} cost</em>
+                </span>
+              </span>
+            )}
+          </button>
+          <div>
+            <span>
+              Known AI spend
+              {partial
+                ? ` · ${evaluations.filter((e) => e.metrics.ai_cost.value !== null).length} records`
+                : ""}
+            </span>
+            <strong>
+              <Fig>{money(summary.metrics.ai_cost.value)}</Fig>
+            </strong>
+            {costAll !== null && summary.metrics.ai_cost.value !== null && (
+              <small>of {money(costAll)} total accounted cost</small>
+            )}
+          </div>
+          <div>
+            <span>
+              {partial
+                ? `ROI of financial subset · ${summary.complete_records}/${summary.expected_records}`
+                : "Productivity ROI"}
+            </span>
+            <strong
+              className={
+                (summary.metrics.productivity_roi_pct.value ?? 0) < 0
+                  ? "negative"
+                  : ""
+              }
+            >
+              <Fig>{percent(summary.metrics.productivity_roi_pct.value)}</Fig>
+            </strong>
+            {!partial &&
+              summary.metrics.productivity_roi_pct.value !== null && (
+                <small>Net value ÷ total accounted cost</small>
+              )}
+          </div>
+          <div>
+            <span>Monthly records</span>
+            <strong>
+              {summary.total_records}/{summary.expected_records} available
+            </strong>
+            <small>
+              {partial
+                ? "Partial evidence or allocation"
+                : summary.scenario_based
+                  ? "Assumptions need validation"
+                  : "Inputs still require review"}
+            </small>
+          </div>
         </div>
-        <div>
-          <span>
-            {partial
-              ? `ROI of financial subset · ${summary.complete_records}/${summary.expected_records}`
-              : "Productivity ROI"}
-          </span>
-          <strong>{percent(summary.metrics.productivity_roi_pct.value)}</strong>
-        </div>
-        <div>
-          <span>Monthly records</span>
-          <strong>
-            {summary.total_records}/{summary.expected_records} available
-          </strong>
-          <small>
-            {partial
-              ? "Partial evidence or allocation"
-              : summary.scenario_based
-                ? "Assumptions need validation"
-                : "Inputs still require review"}
-          </small>
-        </div>
-      </div>
+      )}
       {missing.length > 0 && (
         <div className="notice amber">
           <strong>Missing monthly evidence: {missing.join(", ")}</strong>
@@ -165,27 +234,31 @@ export function DecisionBoard({
             </p>
           </details>
         </div>
+        <div className="decision-columns" aria-hidden="true">
+          <span>Department</span>
+          <span>Finding and conditions</span>
+          <span>Net capacity value</span>
+        </div>
         {ranked.map((e) => {
           const p = decisionPlan(e),
             c = pilotContext(bundle, e);
           return (
             <article className="decision-row" key={e.evaluation_id}>
               <div className="decision-department">
-                <strong>{c.name}</strong>
+                <strong>
+                  {design === "c" && (
+                    <i
+                      className={"dept-dot s" + departmentSlot(evaluations, e)}
+                      aria-hidden="true"
+                    />
+                  )}
+                  {c.name}
+                </strong>
                 <span>{c.tool?.name}</span>
-                <b
-                  className={
-                    (e.metrics.net_value.value ?? 0) < 0
-                      ? "negative"
-                      : "positive"
-                  }
-                >
-                  {money(e.metrics.net_value.value)}
-                </b>
               </div>
               <div className="decision-why">
                 <h3>{p.title}</h3>
-                <p>{p.why}</p>
+                <p>{typo(p.why)}</p>
                 <div className="row wrap dimension-pills">
                   <span>
                     Finance{" "}
@@ -214,18 +287,30 @@ export function DecisionBoard({
                     Evidence <Badge>{e.states.evidence.label}</Badge>
                   </span>
                 </div>
+                <button
+                  className="text-button decision-action"
+                  onClick={() =>
+                    p.action === "Review company policy"
+                      ? onPolicy(e.pilot_id)
+                      : onOpen(e.pilot_id)
+                  }
+                >
+                  {p.action}
+                  <ArrowUpRight size={15} />
+                </button>
               </div>
-              <button
-                className="button secondary"
-                onClick={() =>
-                  p.action === "Review company policy"
-                    ? onPolicy(e.pilot_id)
-                    : onOpen(e.pilot_id)
-                }
-              >
-                {p.action}
-                <ArrowUpRight size={15} />
-              </button>
+              <div className="decision-value">
+                <b
+                  className={
+                    (e.metrics.net_value.value ?? 0) < 0
+                      ? "negative"
+                      : "positive"
+                  }
+                >
+                  <Fig>{money(e.metrics.net_value.value)}</Fig>
+                </b>
+                <span>a month</span>
+              </div>
             </article>
           );
         })}
@@ -248,48 +333,90 @@ export function DecisionBoard({
           {actionCount} active follow-ups
         </button>
       </div>
-      <section className="panel">
-        <h2>Adoption alongside value</h2>
-        <p className="small muted">
-          Use is a separate signal. Bars show selected monthly net capacity
-          value, with a common zero point; no trend is inferred.
-        </p>
-        <div className="net-chart">
-          {evaluations.map((e) => {
-            const value = e.metrics.net_value.value,
-              max = Math.max(
-                ...evaluations.map((v) =>
-                  Math.abs(v.metrics.net_value.value ?? 0),
+      {design !== "c" && (
+        <section className="panel use-value">
+          <h2>Adoption alongside value</h2>
+          <p className="small muted">
+            Use is a separate signal. Bars compare the selected monthly time
+            benefit with total accounted cost on one scale; no trend is
+            inferred.
+          </p>
+          <div className="net-chart">
+            <div className="net-chart-head" aria-hidden="true">
+              <span>Department</span>
+              <span>Seats in use</span>
+              <span>Time benefit against accounted cost</span>
+              <span>Net capacity value</span>
+            </div>
+            {evaluations.map((e) => {
+              const value = e.metrics.net_value.value,
+                benefit = e.metrics.time_benefit.value,
+                cost = e.metrics.total_cost.value,
+                adoption = e.metrics.adoption_pct.value,
+                max = Math.max(
+                  ...evaluations.flatMap((v) => [
+                    v.metrics.time_benefit.value ?? 0,
+                    v.metrics.total_cost.value ?? 0,
+                  ]),
+                  1,
                 ),
-                1,
+                share = (n: number) => `${(100 * Math.max(n, 0)) / max}%`,
+                covered = Math.min(benefit ?? 0, cost ?? 0);
+              return (
+                <button
+                  key={e.evaluation_id}
+                  className="net-chart-row"
+                  onClick={() => onOpen(e.pilot_id)}
+                >
+                  <strong>{pilotContext(bundle, e).name}</strong>
+                  <span className="use-meter">
+                    <i>
+                      <i
+                        style={{
+                          width: `${Math.min(Math.max(adoption ?? 0, 0), 100)}%`,
+                        }}
+                      />
+                    </i>
+                    {percent(adoption)} use
+                  </span>
+                  <span className="benefit-cost">
+                    <span>
+                      <span className="bc-track">
+                        <i
+                          className="covered"
+                          style={{ width: share(covered) }}
+                        />
+                        <i
+                          className="gain"
+                          style={{ width: share((benefit ?? 0) - covered) }}
+                        />
+                      </span>
+                      <em>{money(benefit)} benefit</em>
+                    </span>
+                    <span>
+                      <span className="bc-track">
+                        <i className="cost" style={{ width: share(covered) }} />
+                        <i
+                          className="loss"
+                          style={{ width: share((cost ?? 0) - covered) }}
+                        />
+                      </span>
+                      <em>{money(cost)} cost</em>
+                    </span>
+                  </span>
+                  <b
+                    className={
+                      value !== null && value < 0 ? "negative" : "positive"
+                    }
+                  >
+                    <Fig>{money(value)}</Fig>
+                  </b>
+                </button>
               );
-            return (
-              <button
-                key={e.evaluation_id}
-                className="net-chart-row"
-                onClick={() => onOpen(e.pilot_id)}
-              >
-                <strong>{pilotContext(bundle, e).name}</strong>
-                <div className="net-axis">
-                  <i
-                    className={value !== null && value < 0 ? "loss" : "gain"}
-                    style={{
-                      width: `${(50 * Math.abs(value ?? 0)) / max}%`,
-                      left:
-                        value !== null && value < 0
-                          ? `${50 - (50 * Math.abs(value)) / max}%`
-                          : "50%",
-                    }}
-                  />
-                  <span className="zero-line" />
-                </div>
-                <b>{money(value)}</b>
-                <span>{percent(e.metrics.adoption_pct.value)} use</span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
+            })}
+          </div>
+        </section>
+      )}
       <details className="panel">
         <summary>Financial totals and accounting scope</summary>
         <div className="metric-grid four">
@@ -586,7 +713,7 @@ export function PilotReview({
       <div className="decision-statement">
         <div>
           <h2>{p.title}</h2>
-          <p>{p.why}</p>
+          <p>{typo(p.why)}</p>
         </div>
         <Badge tone={tone(e.recommendation)}>
           {e.recommendation} · human review

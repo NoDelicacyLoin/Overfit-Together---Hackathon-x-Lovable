@@ -34,7 +34,6 @@ import type {
   CollaborationState,
   FollowUpAction,
 } from "./collaboration";
-import "./collaboration.css";
 
 type StateProps = {
   state: CollaborationState;

@@ -10,6 +10,7 @@ import {
 import { dateTime } from "../../shared/format";
 import { ArrowUpRight, Info, X } from "lucide-react";
 import { useDialogFocus } from "./useDialogFocus";
+import { Fig } from "./display";
 import type { Evaluation, Metric, MetricId, Bundle, State } from "../../shared/domain";
 export const money = (n: number | null) =>
   n === null
@@ -116,7 +117,7 @@ export function MetricTile({
             : ""
         }
       >
-        {metricValue(metric)}
+        <Fig>{metricValue(metric)}</Fig>
       </strong>
       <span className="muted small">
         {subtitle ??

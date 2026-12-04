@@ -27,7 +27,7 @@ function PlanText({
           <strong>Required boundary:</strong> {step.code_guidance[field]}
         </p>
       )}
-      <p>
+      <p className="plan-suggestion">
         <strong>AI suggestion:</strong> {step.model_additions[field]}
       </p>
     </>

@@ -3,6 +3,28 @@ import type { CharterClause, Evaluation, MetricId } from "../../shared/domain";
 import { valueBridge } from "../../shared/domain";
 import { money, number, percent } from "../../shared/format";
 import { qualityGate } from "../../shared/domain/product";
+import { Fig } from "./display";
+
+/** Actual value against its configured limit, on one scale. Decorative: the figures are in the text. */
+function GateMeter({
+  value,
+  limit,
+}: {
+  value: number | null;
+  limit: number | null;
+}) {
+  if (value === null || limit === null || limit <= 0) return null;
+  const scale = Math.max(value, limit) * 1.25;
+  return (
+    <span
+      className={"gate-meter " + (value > limit ? "over" : "")}
+      aria-hidden="true"
+    >
+      <i style={{ width: `${(100 * Math.max(value, 0)) / scale}%` }} />
+      <b style={{ left: `${(100 * limit) / scale}%` }} />
+    </span>
+  );
+}
 
 export function MoneyBridge({
   evaluation: e,
@@ -13,7 +35,39 @@ export function MoneyBridge({
   onInspect?: (id: MetricId) => void;
   compact?: boolean;
 }) {
-  const parts = valueBridge(e);
+  const parts = valueBridge(e),
+    net = e.metrics.net_value.value;
+  const spans: (readonly [number, number] | null)[] = [];
+  for (let i = 0, running: number | null = 0; i < parts.length; i++) {
+    const value = parts[i].value;
+    if (running === null || value === null) {
+      running = null;
+      spans.push(null);
+    } else {
+      spans.push([
+        Math.min(running, running + value),
+        Math.max(running, running + value),
+      ]);
+      running += value;
+    }
+  }
+  const points = [0, net ?? 0, ...spans.flatMap((span) => span ?? [])],
+    low = Math.min(...points),
+    range = Math.max(...points) - low || 1,
+    at = (value: number) => `${(100 * (value - low)) / range}%`,
+    bar = (span: readonly [number, number] | null) => (
+      <span className="bridge-bar" aria-hidden="true">
+        <b style={{ left: at(0) }} />
+        {span && span[1] > span[0] && (
+          <i
+            style={{
+              left: at(span[0]),
+              width: `${(100 * (span[1] - span[0])) / range}%`,
+            }}
+          />
+        )}
+      </span>
+    );
   return (
     <section
       className={"money-bridge " + (compact ? "compact" : "")}
@@ -44,10 +98,13 @@ export function MoneyBridge({
               {part.label}
               {onInspect && <ArrowUpRight size={13} />}
             </span>
+            {bar(spans[i])}
             <strong>
-              {part.value === null
-                ? "Unknown"
-                : (i > 0 && part.value >= 0 ? "+" : "") + money(part.value)}
+              <Fig>
+                {part.value === null
+                  ? "Unknown"
+                  : (i > 0 && part.value >= 0 ? "+" : "") + money(part.value)}
+              </Fig>
             </strong>
             <small>
               {part.hours === null
@@ -64,16 +121,11 @@ export function MoneyBridge({
           disabled={!onInspect}
         >
           <span>Net capacity value</span>
+          {bar(net === null ? null : [Math.min(0, net), Math.max(0, net)])}
           <strong
-            className={
-              e.metrics.net_value.value === null
-                ? ""
-                : e.metrics.net_value.value < 0
-                  ? "negative"
-                  : "positive"
-            }
+            className={net === null ? "" : net < 0 ? "negative" : "positive"}
           >
-            {money(e.metrics.net_value.value)}
+            <Fig>{money(net)}</Fig>
           </strong>
           <small>
             {e.scenario_minutes !== null
@@ -262,10 +314,12 @@ export function DecisionGates({
         <p>
           Current error rate <strong>{percent(q.actual)}</strong> / configured
           limit <strong>{percent(q.max)}</strong>.
+          <GateMeter value={q.actual} limit={q.max} />
         </p>
         <p>
           Change <strong>{number(q.change)} pp</strong> / limit{" "}
           <strong>{number(q.delta)} pp</strong>.
+          <GateMeter value={q.change} limit={q.delta} />
         </p>
         {q.sourceGaps.length > 0 && (
           <p className="small">
@@ -306,7 +360,10 @@ export function ScenarioExplorer({
       </section>
     );
   const min = e.scenarios.low.minutes,
-    max = e.scenarios.high.minutes;
+    max = e.scenarios.high.minutes,
+    top = Math.max(80, max),
+    breakEven = e.metrics.minutes_break_even.value,
+    mark = (minutes: number) => `${(100 * minutes) / top}%`;
   return (
     <section className="panel scenario-panel">
       <div className="section-heading">
@@ -341,7 +398,7 @@ export function ScenarioExplorer({
                   (s.metrics.net_value.value ?? 0) < 0 ? "negative" : "positive"
                 }
               >
-                {money(s.metrics.net_value.value)}
+                <Fig>{money(s.metrics.net_value.value)}</Fig>
               </b>
               <small>
                 {percent(s.metrics.productivity_roi_pct.value)} productivity ROI
@@ -353,15 +410,38 @@ export function ScenarioExplorer({
       <label className="scenario-slider">
         Correction minutes scenario:{" "}
         <strong>{number(e.scenario_minutes, 1)} min / distinct task</strong>
-        <input
-          aria-label="Correction minutes scenario"
-          type="range"
-          min={0}
-          max={Math.max(80, max)}
-          step={0.5}
-          value={e.scenario_minutes ?? e.scenarios.base.minutes}
-          onChange={(ev) => onChange(Number(ev.target.value))}
-        />
+        <span className="scenario-scale">
+          <span className="scale-track" aria-hidden="true">
+            <i
+              className="scale-range"
+              style={{ left: mark(min), width: mark(max - min) }}
+            />
+            {breakEven !== null && breakEven >= 0 && breakEven <= top && (
+              <i className="scale-break-even" style={{ left: mark(breakEven) }} />
+            )}
+          </span>
+          <input
+            aria-label="Correction minutes scenario"
+            type="range"
+            min={0}
+            max={top}
+            step={0.5}
+            value={e.scenario_minutes ?? e.scenarios.base.minutes}
+            onChange={(ev) => onChange(Number(ev.target.value))}
+          />
+          <span className="scale-labels" aria-hidden="true">
+            <span style={{ left: 0 }}>0</span>
+            <span style={{ left: mark((min + max) / 2) }}>
+              approved range {number(min, 0)} to {number(max, 0)}
+            </span>
+            {breakEven !== null && breakEven >= 0 && breakEven <= top && (
+              <span className="at-break-even" style={{ left: mark(breakEven) }}>
+                break-even {number(breakEven, 1)}
+              </span>
+            )}
+            <span style={{ left: "100%" }}>{number(top, 0)} min</span>
+          </span>
+        </span>
       </label>
       <div className="row wrap">
         <label className="field">

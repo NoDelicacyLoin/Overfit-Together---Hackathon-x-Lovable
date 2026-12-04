@@ -36,7 +36,6 @@ import {
   workspaceErrors,
 } from "./workspace";
 import type { WorkspaceDraft } from "./workspace";
-import "./workspace.css";
 
 type SavedSetup = {
   workspaceDraft?: WorkspaceDraft;
