@@ -1,6 +1,26 @@
-.codex/temp/
-node_modules/
-dist/
+# Credentials and local configuration
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
+
+# Personal notes and agent working records
+/personal/
+/.planning/
+/.codex/temp/
+
+# Dependencies and generated output
+node_modules/
+dist/
+*.tsbuildinfo
+*.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db

@@ -1,0 +1,634 @@
+{
+  "dataset_version": "northwind-demo-v2",
+  "company_name": "Northwind SaaS",
+  "teams": [
+    {
+      "team_id": "team-support",
+      "name": "Customer Support",
+      "department": "Customer Support",
+      "headcount": 10
+    },
+    {
+      "team_id": "team-engineering",
+      "name": "Engineering",
+      "department": "Engineering",
+      "headcount": 20
+    },
+    {
+      "team_id": "team-sales",
+      "name": "Sales",
+      "department": "Sales",
+      "headcount": 30
+    }
+  ],
+  "tools": [
+    {
+      "tool_id": "tool-support",
+      "name": "ReplyCraft AI",
+      "category": "Support drafting",
+      "vendor": "Synthetic vendor"
+    },
+    {
+      "tool_id": "tool-engineering",
+      "name": "CodeFlow AI",
+      "category": "Code assistant",
+      "vendor": "Synthetic vendor"
+    },
+    {
+      "tool_id": "tool-sales",
+      "name": "ReachPilot AI",
+      "category": "Sales outreach",
+      "vendor": "Synthetic vendor"
+    }
+  ],
+  "pilots": [
+    {
+      "pilot_id": "support",
+      "team_id": "team-support",
+      "tool_id": "tool-support",
+      "name": "Customer Support AI drafting",
+      "start_date": "2026-09-01",
+      "baseline_ref": "Comparable account and billing tickets; baseline execution 12 min vs current 6 min across 1,000 tasks; each timing group n=40. Baseline review 10h vs current 15h. Rework baseline 40 tasks ×30min=20h; current corrected tasks=100.",
+      "charter_version": "demo-policy-v1"
+    },
+    {
+      "pilot_id": "engineering",
+      "team_id": "team-engineering",
+      "tool_id": "tool-engineering",
+      "name": "Engineering AI coding assistant",
+      "start_date": "2026-09-01",
+      "baseline_ref": "Synthetic comparable coding tasks, distinct-task QA definition and disjoint time stages.",
+      "charter_version": "demo-policy-v1"
+    },
+    {
+      "pilot_id": "sales",
+      "team_id": "team-sales",
+      "tool_id": "tool-sales",
+      "name": "Sales AI outreach assistant",
+      "start_date": "2026-09-01",
+      "baseline_ref": "Synthetic comparable outreach tasks; estimated time value is not realised cash saving.",
+      "charter_version": "demo-policy-v1"
+    }
+  ],
+  "metric_records": [
+    {
+      "record_id": "support-2026-11",
+      "pilot_id": "support",
+      "month": "2026-11",
+      "seats": 10,
+      "active_users": 8,
+      "sessions": null,
+      "subscription_gbp": 1500,
+      "api_gbp": 0,
+      "other_ai_gbp": 0,
+      "setup_training_allocated_gbp": 0,
+      "labour_rate_gbp": 30,
+      "execution_hours_saved": 100,
+      "review_hours_change": 5,
+      "rework_hours_change": null,
+      "baseline_errors": 8,
+      "baseline_checked": 200,
+      "current_errors": 20,
+      "current_checked": 200,
+      "quality_definition_id": "northwind-distinct-task-error-v1",
+      "quality_comparable": true,
+      "critical_errors": 0,
+      "baseline_rework_hours": 20,
+      "current_correction_count": 100,
+      "rework_minutes_scenarios": {
+        "low": 20,
+        "base": 35,
+        "high": 50
+      },
+      "time_sample_sizes": {
+        "baseline": 40,
+        "current": 40
+      },
+      "time_comparability_note": "1,000 comparable account/billing tickets. Execution minutes: baseline 12, current 6; timing samples n=40 per group. Review: 10h baseline, 15h current. Error counts come from an independent QA sample, not reopened-ticket totals.",
+      "review_status": "confirmed",
+      "provenance": {
+        "seats": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/seats",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "active_users": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/active_users",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "subscription_gbp": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/subscription_gbp",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "api_gbp": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/api_gbp",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "other_ai_gbp": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/other_ai_gbp",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "setup_training_allocated_gbp": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/setup_training_allocated_gbp",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "labour_rate_gbp": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/labour_rate_gbp",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "execution_hours_saved": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/execution_hours_saved",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "review_hours_change": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/review_hours_change",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "baseline_errors": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/baseline_errors",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "baseline_checked": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/baseline_checked",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "current_errors": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/current_errors",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "current_checked": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/current_checked",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "quality_definition_id": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/quality_definition_id",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "quality_comparable": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/quality_comparable",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "critical_errors": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/critical_errors",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "baseline_rework_hours": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/baseline_rework_hours",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "current_correction_count": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/current_correction_count",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "rework_minutes_scenarios": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/rework_minutes_scenarios",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "time_sample_sizes": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/time_sample_sizes",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "time_comparability_note": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/support/time_comparability_note",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        }
+      }
+    },
+    {
+      "record_id": "engineering-2026-11",
+      "pilot_id": "engineering",
+      "month": "2026-11",
+      "seats": 20,
+      "active_users": 18,
+      "sessions": null,
+      "subscription_gbp": 1000,
+      "api_gbp": 0,
+      "other_ai_gbp": 0,
+      "setup_training_allocated_gbp": 0,
+      "labour_rate_gbp": 50,
+      "execution_hours_saved": 87,
+      "review_hours_change": 0,
+      "rework_hours_change": 120,
+      "baseline_errors": 80,
+      "baseline_checked": 1000,
+      "current_errors": 265,
+      "current_checked": 1000,
+      "quality_definition_id": "northwind-distinct-task-error-v1",
+      "quality_comparable": true,
+      "critical_errors": 0,
+      "baseline_rework_hours": null,
+      "current_correction_count": null,
+      "rework_minutes_scenarios": null,
+      "time_sample_sizes": null,
+      "time_comparability_note": "Synthetic comparable-task inputs; no causal effect has been established.",
+      "review_status": "confirmed",
+      "provenance": {
+        "seats": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/engineering/seats",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "active_users": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/engineering/active_users",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "subscription_gbp": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/engineering/subscription_gbp",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "api_gbp": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/engineering/api_gbp",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "other_ai_gbp": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/engineering/other_ai_gbp",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "setup_training_allocated_gbp": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/engineering/setup_training_allocated_gbp",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "labour_rate_gbp": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/engineering/labour_rate_gbp",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "execution_hours_saved": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/engineering/execution_hours_saved",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "review_hours_change": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/engineering/review_hours_change",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "rework_hours_change": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/engineering/rework_hours_change",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "baseline_errors": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/engineering/baseline_errors",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "baseline_checked": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/engineering/baseline_checked",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "current_errors": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/engineering/current_errors",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "current_checked": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/engineering/current_checked",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "quality_definition_id": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/engineering/quality_definition_id",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "quality_comparable": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/engineering/quality_comparable",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "critical_errors": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/engineering/critical_errors",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "time_comparability_note": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/engineering/time_comparability_note",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        }
+      }
+    },
+    {
+      "record_id": "sales-2026-11",
+      "pilot_id": "sales",
+      "month": "2026-11",
+      "seats": 30,
+      "active_users": 2,
+      "sessions": null,
+      "subscription_gbp": 1917,
+      "api_gbp": 0,
+      "other_ai_gbp": 0,
+      "setup_training_allocated_gbp": 0,
+      "labour_rate_gbp": 30,
+      "execution_hours_saved": 10,
+      "review_hours_change": 0,
+      "rework_hours_change": 0,
+      "baseline_errors": 20,
+      "baseline_checked": 1000,
+      "current_errors": 20,
+      "current_checked": 1000,
+      "quality_definition_id": "northwind-distinct-task-error-v1",
+      "quality_comparable": true,
+      "critical_errors": 0,
+      "baseline_rework_hours": null,
+      "current_correction_count": null,
+      "rework_minutes_scenarios": null,
+      "time_sample_sizes": null,
+      "time_comparability_note": "Synthetic comparable-task inputs; no causal effect has been established.",
+      "review_status": "confirmed",
+      "provenance": {
+        "seats": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/sales/seats",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "active_users": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/sales/active_users",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "subscription_gbp": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/sales/subscription_gbp",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "api_gbp": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/sales/api_gbp",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "other_ai_gbp": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/sales/other_ai_gbp",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "setup_training_allocated_gbp": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/sales/setup_training_allocated_gbp",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "labour_rate_gbp": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/sales/labour_rate_gbp",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "execution_hours_saved": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/sales/execution_hours_saved",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "review_hours_change": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/sales/review_hours_change",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "rework_hours_change": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/sales/rework_hours_change",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "baseline_errors": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/sales/baseline_errors",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "baseline_checked": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/sales/baseline_checked",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "current_errors": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/sales/current_errors",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "current_checked": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/sales/current_checked",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "quality_definition_id": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/sales/quality_definition_id",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "quality_comparable": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/sales/quality_comparable",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "critical_errors": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/sales/critical_errors",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        },
+        "time_comparability_note": {
+          "kind": "synthetic",
+          "source_ref": "northwind-demo-v2/sales/time_comparability_note",
+          "note": "Fictional Northwind fixture defined in Product Spec v2; confirmed demo setting, not an audit."
+        }
+      }
+    }
+  ],
+  "charter_clauses": [
+    {
+      "clause_id": "support:demo-policy-v1:adoption_min_pct",
+      "pilot_id": "support",
+      "version": "demo-policy-v1",
+      "topic": "Adoption",
+      "text": "Tool-seat adoption should be at least 10%. Demo policy, not an industry benchmark.",
+      "rule_key": "adoption_min_pct",
+      "threshold": 10,
+      "unit": "%"
+    },
+    {
+      "clause_id": "support:demo-policy-v1:max_error_increase_pp",
+      "pilot_id": "support",
+      "version": "demo-policy-v1",
+      "topic": "Quality",
+      "text": "Error-rate increase must not exceed 5 percentage points. Demo policy, not an industry benchmark.",
+      "rule_key": "max_error_increase_pp",
+      "threshold": 5,
+      "unit": "pp"
+    },
+    {
+      "clause_id": "support:demo-policy-v1:max_error_rate_pct",
+      "pilot_id": "support",
+      "version": "demo-policy-v1",
+      "topic": "Quality",
+      "text": "Current distinct-task error rate must not exceed 8%. Demo policy, not an industry benchmark.",
+      "rule_key": "max_error_rate_pct",
+      "threshold": 8,
+      "unit": "%"
+    },
+    {
+      "clause_id": "support:demo-policy-v1:min_checked_per_group",
+      "pilot_id": "support",
+      "version": "demo-policy-v1",
+      "topic": "Quality",
+      "text": "At least 100 distinct tasks must be checked in each comparable group. Demo policy, not an industry benchmark.",
+      "rule_key": "min_checked_per_group",
+      "threshold": 100,
+      "unit": "tasks/group"
+    },
+    {
+      "clause_id": "support:demo-policy-v1:max_critical_errors",
+      "pilot_id": "support",
+      "version": "demo-policy-v1",
+      "topic": "Quality",
+      "text": "No confirmed critical error is allowed. In this demo, critical means a confirmed disclosure of account-sensitive information or an unauthorised account change. Demo policy, not an industry benchmark.",
+      "rule_key": "max_critical_errors",
+      "threshold": 0,
+      "unit": "critical tasks"
+    },
+    {
+      "clause_id": "engineering:demo-policy-v1:adoption_min_pct",
+      "pilot_id": "engineering",
+      "version": "demo-policy-v1",
+      "topic": "Adoption",
+      "text": "Tool-seat adoption should be at least 10%. Demo policy, not an industry benchmark.",
+      "rule_key": "adoption_min_pct",
+      "threshold": 10,
+      "unit": "%"
+    },
+    {
+      "clause_id": "engineering:demo-policy-v1:max_error_increase_pp",
+      "pilot_id": "engineering",
+      "version": "demo-policy-v1",
+      "topic": "Quality",
+      "text": "Error-rate increase must not exceed 5 percentage points. Demo policy, not an industry benchmark.",
+      "rule_key": "max_error_increase_pp",
+      "threshold": 5,
+      "unit": "pp"
+    },
+    {
+      "clause_id": "engineering:demo-policy-v1:max_error_rate_pct",
+      "pilot_id": "engineering",
+      "version": "demo-policy-v1",
+      "topic": "Quality",
+      "text": "Current distinct-task error rate must not exceed 8%. Demo policy, not an industry benchmark.",
+      "rule_key": "max_error_rate_pct",
+      "threshold": 8,
+      "unit": "%"
+    },
+    {
+      "clause_id": "engineering:demo-policy-v1:min_checked_per_group",
+      "pilot_id": "engineering",
+      "version": "demo-policy-v1",
+      "topic": "Quality",
+      "text": "At least 100 distinct tasks must be checked in each comparable group. Demo policy, not an industry benchmark.",
+      "rule_key": "min_checked_per_group",
+      "threshold": 100,
+      "unit": "tasks/group"
+    },
+    {
+      "clause_id": "engineering:demo-policy-v1:max_critical_errors",
+      "pilot_id": "engineering",
+      "version": "demo-policy-v1",
+      "topic": "Quality",
+      "text": "No confirmed critical error is allowed. In this demo, critical means a confirmed disclosure of account-sensitive information or an unauthorised account change. Demo policy, not an industry benchmark.",
+      "rule_key": "max_critical_errors",
+      "threshold": 0,
+      "unit": "critical tasks"
+    },
+    {
+      "clause_id": "sales:demo-policy-v1:adoption_min_pct",
+      "pilot_id": "sales",
+      "version": "demo-policy-v1",
+      "topic": "Adoption",
+      "text": "Tool-seat adoption should be at least 10%. Demo policy, not an industry benchmark.",
+      "rule_key": "adoption_min_pct",
+      "threshold": 10,
+      "unit": "%"
+    },
+    {
+      "clause_id": "sales:demo-policy-v1:max_error_increase_pp",
+      "pilot_id": "sales",
+      "version": "demo-policy-v1",
+      "topic": "Quality",
+      "text": "Error-rate increase must not exceed 5 percentage points. Demo policy, not an industry benchmark.",
+      "rule_key": "max_error_increase_pp",
+      "threshold": 5,
+      "unit": "pp"
+    },
+    {
+      "clause_id": "sales:demo-policy-v1:max_error_rate_pct",
+      "pilot_id": "sales",
+      "version": "demo-policy-v1",
+      "topic": "Quality",
+      "text": "Current distinct-task error rate must not exceed 8%. Demo policy, not an industry benchmark.",
+      "rule_key": "max_error_rate_pct",
+      "threshold": 8,
+      "unit": "%"
+    },
+    {
+      "clause_id": "sales:demo-policy-v1:min_checked_per_group",
+      "pilot_id": "sales",
+      "version": "demo-policy-v1",
+      "topic": "Quality",
+      "text": "At least 100 distinct tasks must be checked in each comparable group. Demo policy, not an industry benchmark.",
+      "rule_key": "min_checked_per_group",
+      "threshold": 100,
+      "unit": "tasks/group"
+    },
+    {
+      "clause_id": "sales:demo-policy-v1:max_critical_errors",
+      "pilot_id": "sales",
+      "version": "demo-policy-v1",
+      "topic": "Quality",
+      "text": "No confirmed critical error is allowed. In this demo, critical means a confirmed disclosure of account-sensitive information or an unauthorised account change. Demo policy, not an industry benchmark.",
+      "rule_key": "max_critical_errors",
+      "threshold": 0,
+      "unit": "critical tasks"
+    }
+  ],
+  "ticket_samples": [
+    {
+      "ticket_id": "synthetic-support-01",
+      "pilot_id": "support",
+      "period": "current",
+      "excerpt": "SYNTHETIC: An account billing draft required a corrected invoice date before the agent sent it.",
+      "reopened": false,
+      "correction_confirmed": true,
+      "critical_error": false,
+      "review_status": "confirmed"
+    },
+    {
+      "ticket_id": "synthetic-support-02",
+      "pilot_id": "support",
+      "period": "current",
+      "excerpt": "SYNTHETIC: A ticket reopened because the customer supplied new information; no drafting error was confirmed.",
+      "reopened": true,
+      "correction_confirmed": false,
+      "critical_error": false,
+      "review_status": "confirmed"
+    }
+  ]
+}
